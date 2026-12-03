@@ -41,4 +41,3 @@ Draft: seven parts and twelve modules. Module numbers are not calendar weeks. Su
 
 - Module 12: **Final demonstration and honest claims.** Demonstrate both vault modes and document evidence and limitations.
 - Reproducibility check: retain the lesson’s commands, inputs, versions, and observed results.
-
