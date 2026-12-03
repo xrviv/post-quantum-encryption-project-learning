@@ -14,6 +14,7 @@ REPOSITORY = "https://github.com/xrviv/post-quantum-encryption-project-learning"
 PAGES = [
     (ROOT / "docs/index.md", "index.html", "Home"),
     (ROOT / "docs/lessons/lesson-01.md", "lesson-01.html", "Lesson 1"),
+    (ROOT / "docs/post-quantum-reality-check.md", "post-quantum-reality-check.html", "Post-Quantum Reality Check"),
     (ROOT / "COURSE_OUTLINE.md", "course-outline.html", "Course outline"),
     (ROOT / "POST_QUANTUM_LESSON_PLAN.md", "lesson-plan.html", "Lesson plan"),
     (ROOT / "resources/README.md", "references.html", "References"),

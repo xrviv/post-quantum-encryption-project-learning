@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A practical learning path from lattice math to an encrypted vault and post-quantum key establishment.">
+  <meta name="color-scheme" content="light">
+  <title>Post-Quantum Reality Check · Post Quantum Encryption Project Learning</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+  <header>
+    <div class="header-inner">
+      <a class="brand" href="index.html">Post Quantum Encryption Project Learning</a>
+      <a class="repo" href="https://github.com/xrviv/post-quantum-encryption-project-learning">View on GitHub <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+  <div class="layout">
+    <aside aria-label="Course navigation">
+      <p class="eyebrow">Learn by building</p>
+      <nav><a href="index.html">Home</a><a href="lesson-01.html">Lesson 1</a><a href="post-quantum-reality-check.html" aria-current="page">Post-Quantum Reality Check</a><a href="course-outline.html">Course outline</a><a href="lesson-plan.html">Lesson plan</a><a href="references.html">References</a></nav>
+      <p class="sidebar-note">7 parts · 12 modules<br>Python · practical cryptography</p>
+      <span class="status">Course draft</span>
+    </aside>
+    <main id="content">
+      <article><h1>Post-Quantum Reality Check</h1>
+<p>Understanding the headlines without the panic.</p>
+<p><em>Reviewed: December 3, 2026</em></p>
+<p>Recent announcements from Anthropic, OpenAI and the NSA have understandably made people nervous about encryption.</p>
+<p>The useful takeaway is: <strong>prepare for changes, but don't treat every announcement as proof that today's encryption has been broken.</strong> These announcements describe different things: new mathematical research, government migration advice, and industry commitments to adopt post-quantum cryptography.</p>
+<h2>What actually happened?</h2>
+<p><strong>Anthropic's research revealed important mathematical progress.</strong> An independent review by the Cryptography Research and Information Group found that the new quantum attack offers an improvement in how certain lattice problems scale at enormous sizes. However, applying it to deployed ML-KEM and ML-DSA parameters would require vastly more computation than previously known attacks, which were already infeasible. The result deserves attention, but it is not a practical shortcut for breaking those standards. <a href="https://cirg.org/statements/1/">Independent research assessment</a></p>
+<p>The UK's National Cyber Security Centre likewise assessed that the research does <strong>not threaten standardized and deployed ML-KEM or ML-DSA</strong>. Its advice remains to continue the planned transition to post-quantum cryptography. <a href="https://www.ncsc.gov.uk/news/ncsc-statement-on-recent-post-quantum-cryptography-research">NCSC assessment</a></p>
+<p><strong>The NSA urged faster migration</strong>, particularly for US National Security Systems. A separate joint government statement acknowledged advances affecting some cryptography while saying that recent advances do not create an immediate, widespread threat. Some details remain undisclosed, so we should avoid claiming that everything is either broken or guaranteed safe. <a href="https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/">NSA advisory</a> · <a href="https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662453/joint-statement-from-oncd-nsa-and-cisa-on-recent-advances-in-cryptographic-and/">Joint government statement</a></p>
+<p><strong>OpenAI and other technology companies, including Anthropic, supported accelerating adoption of NIST's post-quantum standards.</strong> That statement is a migration commitment, not a demonstration that someone can decrypt everybody's messages. <a href="https://openai.com/index/joint-statement-post-quantum-cryptography/">Industry statement</a></p>
+<h2>Three standards, three different jobs</h2>
+<p>NIST finalized these standards on <strong>August 13, 2024</strong>. They were already part of the response to future quantum threats before the latest headlines. <a href="https://www.nist.gov/news-events/news/2024/08/nist-releases-first-3-finalized-post-quantum-encryption-standards">NIST announcement</a></p>
+<table>
+<thead>
+<tr>
+<th>Standard</th>
+<th>Simple explanation</th>
+<th>Mathematical foundation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>ML-KEM — FIPS 203</strong></td>
+<td>Helps two computers establish a shared secret. That secret can then protect messages using symmetric encryption.</td>
+<td>Structured lattices</td>
+</tr>
+<tr>
+<td><strong>ML-DSA — FIPS 204</strong></td>
+<td>Creates digital signatures: evidence that a message or software release was signed by the holder of a particular private key.</td>
+<td>Structured lattices</td>
+</tr>
+<tr>
+<td><strong>SLH-DSA — FIPS 205</strong></td>
+<td>Also creates digital signatures, using a different foundation.</td>
+<td>Hash functions</td>
+</tr>
+</tbody>
+</table>
+<p><strong>ML-KEM does not sign transactions. ML-DSA and SLH-DSA do not replace the encryption of a password database.</strong> They solve different parts of a security system.</p>
+<p>SLH-DSA provides useful diversity: a discovery affecting lattice mathematics would not automatically apply to a signature scheme based on hash functions. That does not make it immune to every possible weakness. <a href="https://csrc.nist.gov/pubs/fips/203/final">FIPS 203</a> · <a href="https://csrc.nist.gov/pubs/fips/204/final">FIPS 204</a> · <a href="https://csrc.nist.gov/pubs/fips/205/final">FIPS 205</a></p>
+<h2>Are these algorithms expensive?</h2>
+<p>Sometimes—but we need to ask <strong>expensive in what way?</strong></p>
+<p>ML-KEM and ML-DSA are designed for practical software use. Costs depend on the algorithm, settings, hardware and implementation. Larger keys, signatures and transmitted messages are important trade-offs.</p>
+<p>For example:</p>
+<table>
+<thead>
+<tr>
+<th>Example setting</th>
+<th style="text-align:right">Public key</th>
+<th style="text-align:right">Ciphertext or signature</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ML-KEM-768</td>
+<td style="text-align:right">1,184 bytes</td>
+<td style="text-align:right">1,088-byte ciphertext</td>
+</tr>
+<tr>
+<td>ML-DSA-44</td>
+<td style="text-align:right">1,312 bytes</td>
+<td style="text-align:right">2,420-byte signature</td>
+</tr>
+<tr>
+<td>SLH-DSA-SHA2-128s</td>
+<td style="text-align:right">32 bytes</td>
+<td style="text-align:right">7,856-byte signature</td>
+</tr>
+</tbody>
+</table>
+<p>SLH-DSA offers smaller-signature and faster-signing variants, with different costs. Its small public keys do not mean small signatures. These figures come from the standards' parameter tables. <a href="https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.203.pdf">ML-KEM sizes</a> · <a href="https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.204.pdf">ML-DSA sizes</a> · <a href="https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.205.pdf">SLH-DSA sizes</a></p>
+<p>For Bitcoin, the difference matters because block space is limited. A BIP 340 Schnorr signature is 64 bytes. The example ML-DSA signature above is about <strong>38 times larger</strong>, and the SLH-DSA signature about <strong>123 times larger</strong>.</p>
+<p>Those are <strong>signature-only comparisons</strong>, not estimates of whole transaction costs. An actual Bitcoin transition would require protocol decisions, including which scheme to use and how to encode it. ML-KEM alone cannot authorize a Bitcoin spend. <a href="https://github.com/bitcoin/bips/blob/master/bip-0340.mediawiki">Bitcoin signature specification</a></p>
+<h2>Could there be a backdoor?</h2>
+<p>Skepticism is reasonable. The Dual_EC controversy is a real reason to ask questions about cryptographic standards. NIST eventually removed that algorithm from its recommendations. <a href="https://www.nist.gov/news-events/news/2015/06/nist-revises-key-computer-security-publication-random-number-generation">NIST's removal notice</a></p>
+<p>The current standards have public specifications and underwent years of public analysis. In the lattice schemes, public matrices are generated reproducibly from seeds, allowing researchers to inspect that mechanism.</p>
+<p><strong>That transparency is valuable evidence, not a proof that hidden weaknesses are impossible.</strong> Public review can miss a mathematical flaw. Implementations can also introduce bugs even when the underlying design is sound.</p>
+<p>Government endorsement alone neither proves a backdoor nor proves safety. We should examine the design, independent analysis and implementation quality.</p>
+<h2>What does this mean for our password-manager project?</h2>
+<p>A password manager combines several protections. A master password, password-based key derivation, database encryption and any sharing mechanism each have different jobs.</p>
+<p>Post-quantum cryptography does <strong>not</strong> mean throwing away every existing algorithm. For example, NIST continues to recognize AES-192 and AES-256 as providing strong protection against known quantum attacks. You also do not need a quantum computer to run post-quantum software. <a href="https://csrc.nist.gov/projects/post-quantum-cryptography/faqs">NIST FAQ</a></p>
+<p>For this learning project, we will:</p>
+<ul>
+<li>Understand what each component protects before selecting algorithms.</li>
+<li>Use maintained cryptographic libraries for realistic demonstrations.</li>
+<li>Keep homemade mathematics clearly labeled as educational.</li>
+<li>Use fictional passwords and sample data.</li>
+<li>Learn how software can replace algorithms as evidence changes.</li>
+</ul>
+<p>There is a real reason to prepare: someone can collect encrypted information today and attempt to decrypt it later. Information that must stay confidential for many years deserves particular attention.</p>
+<p><strong>We can take that seriously without treating a research headline as an emergency instruction to move passwords into unfamiliar software.</strong></p>
+<h2>Small glossary</h2>
+<ul>
+<li><strong>Post-quantum cryptography:</strong> Cryptography designed to resist attacks using both ordinary and quantum computers.</li>
+<li><strong>KEM:</strong> A mechanism for establishing a shared secret.</li>
+<li><strong>Digital signature:</strong> Evidence connecting signed data to a private key.</li>
+<li><strong>Structured lattice:</strong> A mathematical lattice with additional patterns that make cryptographic operations efficient.</li>
+<li><strong>Asymptotic improvement:</strong> An improvement in how an algorithm scales as problems grow; it may offer no practical advantage at deployed sizes.</li>
+<li><strong>Cryptographic agility:</strong> The ability to replace algorithms without rebuilding an entire system.</li>
+</ul>
+<h2>Continue learning</h2>
+<p>Return to the <a href="index.html">course introduction</a>, start <a href="lesson-01.html">Lesson 1</a>, or explore the <a href="references.html">reference list</a>.</p>
+</article>
+      <footer>Educational prototype · fictional data only.<br>Built in the open. <a href="https://github.com/xrviv/post-quantum-encryption-project-learning">Browse the project</a>.</footer>
+    </main>
+  </div>
+</body>
+</html>

@@ -6,6 +6,8 @@ Drafted December 3, 2026. Patterned after [Bitcoin Wallet Lab](https://github.co
 
 ## Start here
 
+Read [Post-Quantum Reality Check](docs/post-quantum-reality-check.md) for a plain-language explanation of the recent announcements, the standards, and their practical implications. [Share the published page](https://xrviv.github.io/post-quantum-encryption-project-learning/post-quantum-reality-check.html).
+
 1. Start [Lesson 1: Passwords, keys, encryption and signatures](docs/lessons/lesson-01.md).
 2. Read [the course outline](COURSE_OUTLINE.md) and [the detailed lesson plan](POST_QUANTUM_LESSON_PLAN.md).
 3. Follow the lesson and module completion checks before moving on.

@@ -6,6 +6,12 @@ A practical Python course that moves from points on a grid to a local vault and 
 
 ## Start with one idea
 
+### Why this course exists
+
+Recent encryption headlines can be unsettling. Read [Post-Quantum Reality Check](post-quantum-reality-check.md) for what the announcements mean, what the standards do, and how to prepare without panic. You can share that page directly or return to it from the site navigation.
+
+### Begin the lessons
+
 [Start Lesson 1: Passwords, keys, encryption and signatures](lessons/lesson-01.md).
 
 Use a fictional vault to learn the four ideas behind the project. No installation or coding is needed for this first lesson.
