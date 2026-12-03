@@ -48,9 +48,39 @@ For example:
 
 SLH-DSA offers smaller-signature and faster-signing variants, with different costs. Its small public keys do not mean small signatures. These figures come from the standards' parameter tables. [ML-KEM sizes](https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.203.pdf) · [ML-DSA sizes](https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.204.pdf) · [SLH-DSA sizes](https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.205.pdf)
 
-For Bitcoin, the difference matters because block space is limited. A BIP 340 Schnorr signature is 64 bytes. The example ML-DSA signature above is about **38 times larger**, and the SLH-DSA signature about **123 times larger**.
+## Implications for Bitcoin
+
+**Bitcoin uses signatures to authorize spending. Coins are not encrypted messages waiting to be decrypted.** Someone who could derive a spending private key from its public key could potentially sign a theft transaction. Bitcoin's transaction documentation explains how keys and signatures control spending. [How Bitcoin transactions work](https://developer.bitcoin.org/devguide/transactions.html)
+
+The announcements discussed above do not demonstrate a practical attack on Bitcoin's signing keys. The lattice research concerns different mathematics from Bitcoin's elliptic-curve signatures. A future quantum computer powerful enough to attack those signatures remains a serious reason to prepare; it is not evidence that dormant coins can now be stolen.
+
+**Moving old coins does not, by itself, prove a hack, a sale, or a migration to SegWit.** A transaction shows coins moving; those explanations require additional evidence. Claims that Bitcoin must go to zero, or cannot crash, are price predictions rather than conclusions established by the cryptographic research.
+
+Post-quantum signatures would require changes to Bitcoin's validation rules and support from wallets and services. NIST publishing a standard does not automatically upgrade Bitcoin. BIP 360 proposes reducing prolonged public-key exposure, but remains a **draft**, not an activated protection. It does not itself introduce post-quantum signatures. [BIP 360 proposal and status](https://github.com/bitcoin/bips/blob/master/bip-0360.mediawiki)
+
+Size also matters because block space is limited. A BIP 340 Schnorr signature is 64 bytes. The example ML-DSA signature above is about **38 times larger**, and the SLH-DSA signature about **123 times larger**.
 
 Those are **signature-only comparisons**, not estimates of whole transaction costs. An actual Bitcoin transition would require protocol decisions, including which scheme to use and how to encode it. ML-KEM alone cannot authorize a Bitcoin spend. [Bitcoin signature specification](https://github.com/bitcoin/bips/blob/master/bip-0340.mediawiki)
+
+## Implications for Bitcoin wallets
+
+**The important distinction is public-key exposure, not simply how old a wallet is.** One wallet can hold coins under several different spending conditions. A receiving address, a public key and a private key are different things.
+
+| Coins held using | What is exposed? | What that means for a future key-recovery attack |
+|---|---|---|
+| Early pay-to-public-key outputs (P2PK) | The public key is visible from the start. | An attacker could work on that key while the coins remain unspent. |
+| Legacy public-key-hash addresses (P2PKH, usually `1…`) | A hash hides the public key until spending, unless it was exposed elsewhere. | Old does not automatically mean the public key is exposed. |
+| Native SegWit public-key-hash addresses (P2WPKH, `bc1q…`) | A hash hides the public key until spending, unless it was exposed elsewhere. | Useful hiding, but not a post-quantum signature scheme. |
+| Native SegWit script-hash addresses (P2WSH, also `bc1q…`) | A hash hides the spending script until use; that script may reveal public keys. | The prefix alone does not establish the exposure of the signing keys. |
+| Taproot addresses (P2TR, `bc1p…`) | The output public key is visible from the start. | Modern does not automatically mean resistant to quantum key recovery. |
+
+These distinctions follow the transaction formats in [Bitcoin's transaction guide](https://developer.bitcoin.org/devguide/transactions.html), [BIP 141 for SegWit](https://github.com/bitcoin/bips/blob/master/bip-0141.mediawiki), and [BIP 341 for Taproot](https://github.com/bitcoin/bips/blob/master/bip-0341.mediawiki). Taproot is technically SegWit version 1; wallet menus commonly use “native SegWit” for version 0 `bc1q` addresses.
+
+Reusing an address after spending from it can leave remaining or newly received coins associated with an already exposed key. Public keys can also leak outside the blockchain, including through shared extended public keys, or **xpubs**. Even when a key was hidden beforehand, spending reveals it: a sufficiently fast future attacker could try to steal the coins before the legitimate transaction confirms. Hiding a key buys protection against prolonged exposure, not immunity. [BIP 360's exposure analysis](https://github.com/bitcoin/bips/blob/master/bip-0360.mediawiki)
+
+A hardware wallet protects secrets on a device. It cannot change the mathematical security of a public key already visible to an attacker. Encrypting a wallet backup also protects a different layer from the signatures checked by Bitcoin.
+
+For wallet users, the practical approach is to maintain secure backups, use supported wallet software, avoid address reuse and unnecessary xpub sharing, and follow verified migration guidance as it develops. **Moving to `bc1q` alone is not a complete quantum fix.** A wallet advertising post-quantum backup encryption has not thereby made its Bitcoin spending signatures post-quantum.
 
 ## Could there be a backdoor?
 
