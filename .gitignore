@@ -1,0 +1,21 @@
+# Local study notes
+progress.md
+# Python environments and caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+# Secrets and vault data
+.env
+.env.*
+!.env.example
+private/
+private_test/
+*.key
+*.pem
+*.kdbx
+*.vault
+*.vault.*
+# Local build debris
+.DS_Store

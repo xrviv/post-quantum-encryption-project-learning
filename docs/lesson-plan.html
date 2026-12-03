@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A practical learning path from lattice math to an encrypted vault and post-quantum key establishment.">
+  <meta name="color-scheme" content="light">
+  <title>Lesson plan · Post Quantum Encryption Project Learning</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+  <header>
+    <div class="header-inner">
+      <a class="brand" href="index.html">Post Quantum Encryption Project Learning</a>
+      <a class="repo" href="https://github.com/xrviv/post-quantum-encryption-project-learning">View on GitHub <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+  <div class="layout">
+    <aside aria-label="Course navigation">
+      <p class="eyebrow">Learn by building</p>
+      <nav><a href="index.html">Home</a><a href="course-outline.html">Course outline</a><a href="lesson-plan.html" aria-current="page">Lesson plan</a><a href="references.html">References</a></nav>
+      <p class="sidebar-note">7 parts · 12 modules<br>Python · practical cryptography</p>
+      <span class="status">Course draft</span>
+    </aside>
+    <main id="content">
+      <article><h1>Post Quantum Encryption Project Learning Detailed Lesson Plan</h1>
+<p>Draft dated December 3, 2026. The goal is to understand structured lattices and use established post-quantum tools in a small Python vault project. Follow the seven-part structure in <a href="course-outline.html">the outline</a>.</p>
+<h2>Teaching approach</h2>
+<p>Use simple language, one idea at a time, and a concrete example before terminology. Explain new symbols. No advanced mathematics or quantum hardware is required to begin. Early modules introduce the necessary vectors and modular arithmetic.</p>
+<p>This is a flexible sequence of twelve modules, not a twelve-week promise. Each module has three suggested lessons. A normal session is 30 minutes: five minutes recall, ten minutes explanation, ten minutes independent practice, five minutes explaining and bookmarking. A five-minute session covers one idea and a prediction; it need not involve coding. Coding tasks may take multiple sessions.</p>
+<p>Ask about energy before teaching. Pause and save the exact resume point when energy or usage is low. Do not mark watching, reading, or generated code as independently completed practice. If Python recall is insufficient, revisit the relevant basics before proceeding. Keep an honest record of completed work.</p>
+<h2>Scope and architecture</h2>
+<p>The final program is an educational command-line vault with fictional records. Start with a password-protected local vault, then add a separate recipient-encrypted export. Reuse established implementations of AEAD, Argon2id, HKDF, ML-KEM, and, in a separate exercise, ML-DSA. Select exact libraries only after checking official documentation and current support at the implementation stage. A standard algorithm is not the same as a validated implementation or a reviewed application protocol.</p>
+<p>Local mode: dummy master password → password KDF → wrapping key → protected random data key → authenticated encryption of records.</p>
+<p>Recipient export: authenticated Bob public key → ML-KEM encapsulation/shared secret → context-bound key derivation → authenticated encryption of a fresh vault snapshot. Bob needs his private key to open the export. Protecting that private key at rest is a separate responsibility. If it is protected only by a weak password, the lattice layer does not remove that weakness.</p>
+<p>The encrypted export does not provide forward secrecy against later theft of Bob’s long-term private key. Sender identity is a separate concern. More unlock routes change who can obtain the data; do not describe them as automatically stronger protection.</p>
+<p>Do not implement novel encryption algorithms, claim quantum-proof security, or use a toy lattice as real encryption. GUI, browser integration, cloud synchronization, hardware tokens, account recovery, network services, Android ports, and production deployment are later projects rather than requirements for this first course.</p>
+<h2>Lessons and evidence</h2>
+<h3>Module 1 The project and the quantum threat</h3>
+<p><strong>Build:</strong> A one-page description of the learning vault and its limits.</p>
+<ol>
+<li>Explain encryption, decryption, signatures, and the difference between a password and a key.</li>
+<li>Read the NIST overview. Separate public-key risks from symmetric encryption and define harvest now, decrypt later.</li>
+<li>Draw the local-vault and recipient-export workflows. List the attacker and the secrets protected in each.</li>
+</ol>
+<p><strong>Independent practice:</strong> Classify three examples: stolen encrypted file, substituted recipient public key, and malware reading an unlocked vault.</p>
+<p><strong>Completion check:</strong> Explain why ML-KEM is useful for sharing a vault copy, but is not automatically needed for password-only local storage.</p>
+<p><strong>Reproducibility and evidence:</strong> Save a fictional example and the source URLs; do not create real keys or use personal vaults.</p>
+<h3>Module 2 Python and byte handling</h3>
+<p><strong>Build:</strong> A command-line script that reads and writes fictional account records.</p>
+<ol>
+<li>Check Python recall with a short independent exercise: variables, functions, dictionaries, loops, and exceptions. Use the free refresher as needed.</li>
+<li>Work with bytes, UTF-8, hexadecimal, and JSON. Explain encoding versus encryption.</li>
+<li>Implement a small command interface and clear errors for missing or malformed files.</li>
+</ol>
+<p><strong>Independent practice:</strong> Round-trip fictional records; reject invalid JSON without overwriting the input.</p>
+<p><strong>Completion check:</strong> Modify and explain the data-reading function without copying a generated solution.</p>
+<p><strong>Reproducibility and evidence:</strong> Record interpreter version and exact commands. No external cryptographic dependency is needed yet.</p>
+<h3>Module 3 Points, vectors, and structured lattices</h3>
+<p><strong>Build:</strong> A small lattice generator and nearest-point illustration.</p>
+<ol>
+<li>Make points using whole-number multiples of (2, 1) and (-1, 2). Include negative multiples.</li>
+<li>Show the second move is a quarter-turn of the first. Explain this deliberate relationship as an elementary example of extra algebraic structure.</li>
+<li>Search a bounded set of points for the one closest to a chosen target; label the search bounds and any ties.</li>
+</ol>
+<p><strong>Independent practice:</strong> Change the starting move and rotate it; predict two points before running. Explain why bounded search is not a general closest-vector solver.</p>
+<p><strong>Completion check:</strong> Generate a point by hand and explain that this toy grid is not ML-KEM.</p>
+<p><strong>Reproducibility and evidence:</strong> With the same inputs, generated points and distances should match. Record coordinate conventions.</p>
+<h3>Module 4 Noise and difficult problems</h3>
+<p><strong>Build:</strong> A toy noisy-equation experiment that an attacker can solve by enumeration.</p>
+<ol>
+<li>Solve an exact arithmetic equation, then add small noise and discuss what changes.</li>
+<li>Use tiny modular equations with a small secret and errors. Label them a teaching model, not a complete secure LWE scheme.</li>
+<li>Enumerate candidate secrets for the tiny example. Compare search effort for modest toy sizes without claiming a real security estimate.</li>
+</ol>
+<p><strong>Independent practice:</strong> Find candidate secrets compatible with the noise bound; recognize that a toy may have multiple candidates.</p>
+<p><strong>Completion check:</strong> Explain why the toy is breakable and why adding dimensions alone is not a security proof.</p>
+<p><strong>Reproducibility and evidence:</strong> Use a fixed seed only for this non-security toy so observations can be repeated. Never reuse deterministic toy randomness for real keys.</p>
+<h3>Module 5 Keys, passwords, and authenticated encryption</h3>
+<p><strong>Build:</strong> An in-memory encrypt/decrypt exercise with dummy plaintext.</p>
+<ol>
+<li>Choose maintained cryptographic dependencies after checking their current official APIs, support, platform compatibility, and release history. Record the choice.</li>
+<li>Use a library’s authenticated-encryption API, initially AES-256-GCM. Explain random keys, nonces, tags, and authenticated metadata.</li>
+<li>Use a supported Argon2id implementation to derive a wrapping key from a dummy password and random salt. Benchmark parameters on the actual machine.</li>
+</ol>
+<p><strong>Independent practice:</strong> Decrypt correctly; reject a wrong key, changed ciphertext, and changed authenticated metadata. Enforce nonce uniqueness for every encryption under a key.</p>
+<p><strong>Completion check:</strong> Explain the different jobs of the password KDF, encryption key, nonce, and tag.</p>
+<p><strong>Reproducibility and evidence:</strong> Pin and record dependencies and their transitive/native components. Real encryptions should normally differ because of randomness.</p>
+<h3>Module 6 Build the local vault</h3>
+<p><strong>Build:</strong> A minimal create/add/list/save/unlock command-line vault.</p>
+<ol>
+<li>Generate a random data key and encrypt serialized fictional records with authenticated encryption.</li>
+<li>Protect the data key using a password-derived wrapping key. Design a versioned envelope with explicit algorithm identifiers, salts, nonces, and bounded parameters.</li>
+<li>Save atomically, prompt without echoing passwords, restrict file access, and keep a recoverable backup. Treat password change and recovery as explicit design decisions.</li>
+</ol>
+<p><strong>Independent practice:</strong> Wrong-password, corrupted-header, and interrupted-write exercises must leave the last valid vault intact. Bound KDF settings from untrusted files before allocation.</p>
+<p><strong>Completion check:</strong> Describe every stored field and identify which fields must stay secret. Recognize offline password guessing remains possible.</p>
+<p><strong>Reproducibility and evidence:</strong> Save an example format containing only dummy records; do not log passwords or encryption keys. Python does not promise reliable erasure of all secret copies.</p>
+<h3>Module 7 ML-KEM with an existing implementation</h3>
+<p><strong>Build:</strong> A key-generation, encapsulation, and decapsulation demonstration.</p>
+<ol>
+<li>Read the role of a KEM in FIPS 203. Use standardized ML-KEM rather than assuming an older Kyber interface is identical.</li>
+<li>Select a supported implementation and a documented parameter set, initially assess ML-KEM-768. Generate Bob’s key pair and encapsulate to his public key.</li>
+<li>Decapsulate and verify both sides obtain matching secrets using assertions rather than displaying the secret.</li>
+</ol>
+<p><strong>Independent practice:</strong> Check malformed inputs and published vectors. A well-formed altered encapsulation may produce a different secret through implicit rejection rather than a visible KEM error.</p>
+<p><strong>Completion check:</strong> Explain why the encapsulation is safe to send and the decapsulation key must remain private.</p>
+<p><strong>Reproducibility and evidence:</strong> Record exact algorithm, parameter set, library, provider/native runtime, platform, and vector provenance. Do not implement lattice cryptography from scratch.</p>
+<h3>Module 8 Encrypt a vault export for Bob</h3>
+<p><strong>Build:</strong> A separate recipient-encrypted copy of the fictional vault.</p>
+<ol>
+<li>Authenticate Bob’s public-key fingerprint through a separate trusted comparison in this local exercise. Define what key substitution would do.</li>
+<li>Encapsulate, derive an AEAD key from the shared secret using a documented HKDF context, and encrypt a fresh snapshot for Bob. Bind format, algorithm identifiers, recipient identity, and KEM encapsulation as appropriate to the documented format.</li>
+<li>Bob decapsulates, derives the same key, and decrypts. Keep this recipient export distinct from the password-unlocked local vault. Write down the complete protocol before implementation.</li>
+</ol>
+<p><strong>Independent practice:</strong> Reject wrong-recipient and tampered exports without returning plaintext. Demonstrate key substitution with dummy keys to explain the identity requirement.</p>
+<p><strong>Completion check:</strong> Explain the roles of ML-KEM, HKDF, and AEAD, and that encryption to Bob alone does not authenticate Alice.</p>
+<p><strong>Reproducibility and evidence:</strong> Use established library interfaces and obtain design review before expanding beyond the local experiment. This course format is not a standardized vault protocol.</p>
+<h3>Module 9 Identity and post-quantum signatures</h3>
+<p><strong>Build:</strong> A separate ML-DSA sign/verify demonstration and key-trust note.</p>
+<ol>
+<li>Distinguish confidentiality from sender authenticity. Explain why a fingerprint needs a trusted comparison.</li>
+<li>Use an existing ML-DSA implementation to sign a dummy release manifest or export digest.</li>
+<li>Verify using a pinned trusted public key, then change the signed bytes and confirm verification fails.</li>
+</ol>
+<p><strong>Independent practice:</strong> Wrong trusted key, changed manifest, and changed signature should fail verification. Keep signatures separate until the combined protocol is reviewed.</p>
+<p><strong>Completion check:</strong> Explain why a signature checked against an attacker-supplied key proves nothing about the claimed sender.</p>
+<p><strong>Reproducibility and evidence:</strong> Record parameter set and vectors. Signing does not make a build reproducible or prove software has no vulnerabilities.</p>
+<h3>Module 10 Failures, recovery, and hardening</h3>
+<p><strong>Build:</strong> A documented failure matrix and focused regression tests.</p>
+<ol>
+<li>Review offline guessing, malformed files, key theft, clipboard/log leaks, dependency compromise, rollback, and unlocked-device malware.</li>
+<li>Test truncation, oversized fields, unreasonable KDF settings, duplicate/noncanonical metadata, interrupted writes, and accidental overwrite.</li>
+<li>Practise backup restoration with dummy data and document recovery limits, including loss of Bob’s private key.</li>
+</ol>
+<p><strong>Independent practice:</strong> All failed operations preserve valid data and avoid secret-bearing diagnostics. Test that old valid backups can still be replayed unless explicit rollback protection is designed.</p>
+<p><strong>Completion check:</strong> State which attacks the prototype addresses, which remain, and what evidence supports each claim.</p>
+<p><strong>Reproducibility and evidence:</strong> Run tests against temporary fixtures. Keep results, not personal secrets or real password databases.</p>
+<h3>Module 11 Dependencies, vectors, and repeatable builds</h3>
+<p><strong>Build:</strong> A repeatable setup/build procedure and artifact comparison report.</p>
+<ol>
+<li>Inventory direct, transitive, and native cryptographic dependencies. Pin versions and retain verification information.</li>
+<li>Run authoritative implementation vectors in a test-only setting. Separate vector randomness from production randomness.</li>
+<li>Build/package twice in controlled environments; compare hashes and explain mismatches. Distinguish deterministic math, randomized encryption, and reproducible build artifacts.</li>
+</ol>
+<p><strong>Independent practice:</strong> Repeat setup using the documented inputs; introduce one dependency or build-input change and identify its effect.</p>
+<p><strong>Completion check:</strong> Explain why two encrypted exports differing is expected, while two packages differing may need investigation.</p>
+<p><strong>Reproducibility and evidence:</strong> Claim reproducibility only for artifacts actually compared. Do not infer FIPS validation from implementing a NIST-standardized algorithm.</p>
+<h3>Module 12 Final demonstration and honest claims</h3>
+<p><strong>Build:</strong> An educational CLI, documentation, and portfolio evidence.</p>
+<ol>
+<li>Demonstrate create, save, lock/unlock, and recipient export using fictional records.</li>
+<li>Run the failure suite, explain the architecture without AI-generated answers, and demonstrate restoration from backup.</li>
+<li>Write a short report covering what you built, your independent contributions, dependencies, review gaps, and possible next steps.</li>
+</ol>
+<p><strong>Independent practice:</strong> Have a second dummy recipient open an export. Demonstrate wrong-password and altered-export rejection. Do not migrate personal passwords.</p>
+<p><strong>Completion check:</strong> Independently explain the workflow, diagnose a planted failure, and distinguish completed work from assisted work.</p>
+<p><strong>Reproducibility and evidence:</strong> Produce local documentation and a release checklist. Publishing, deploying, outreach, paid services, and using real secrets require a separate user request.</p>
+<h2>Lesson authoring pattern</h2>
+<p>Each future lesson page should contain: objective; plain-language explanation; one worked example; independent exercise; expected behavior without giving away the full solution; meaningful failure case; completion question; source links; and resume bookmark. Create code snapshots and solutions only as lessons are actually developed.</p>
+<h2>Possible later direction</h2>
+<p>After the final demonstration, assess whether to extend an established tool, develop migration-testing utilities, or research usability for small organizations. The learning vault alone does not establish production readiness. Any extension for public use needs identifiable users, a credible delivery plan, and independent security review.</p>
+<h2>Sources</h2>
+<p>See <a href="references.html">the reference list</a>. Recheck standards errata, library APIs, and maintained implementation guidance when writing each technical lesson.</p>
+</article>
+      <footer>Educational prototype · fictional data only.<br>Built in the open. <a href="https://github.com/xrviv/post-quantum-encryption-project-learning">Browse the project</a>.</footer>
+    </main>
+  </div>
+</body>
+</html>
