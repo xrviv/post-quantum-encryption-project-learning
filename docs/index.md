@@ -6,7 +6,11 @@ A practical Python course that moves from points on a grid to a local vault and 
 
 ## Start with one idea
 
-[Explore the course outline](../COURSE_OUTLINE.md) to see the path, or open [the detailed lesson plan](../POST_QUANTUM_LESSON_PLAN.md) for exercises and completion checks.
+[Start Lesson 1: Passwords, keys, encryption and signatures](lessons/lesson-01.md).
+
+Use a fictional vault to learn the four ideas behind the project. No installation or coding is needed for this first lesson.
+
+[Explore the course outline](../COURSE_OUTLINE.md) to see the full path, or open [the detailed lesson plan](../POST_QUANTUM_LESSON_PLAN.md) for exercises and completion checks.
 
 ## The learning path
 
@@ -26,7 +30,7 @@ Every module has an exercise, a completion question, and a reproducibility check
 
 A small command-line vault with fictional records. AES protects the data. ML-KEM establishes a secret for recipient-based encryption. The course also includes a separate post-quantum signature exercise.
 
-This is a draft educational project. The lesson plan is available now; code and lesson examples will be added progressively. Use fictional passwords. The prototype is not intended to protect real credentials.
+This is a draft educational project. Lesson 1 is available now. Later lessons and code examples will be added progressively. Use fictional passwords. The prototype is not intended to protect real credentials.
 
 ## Read the original sources
 

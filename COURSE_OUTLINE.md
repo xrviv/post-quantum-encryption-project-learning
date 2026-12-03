@@ -4,6 +4,7 @@ Draft: seven parts and twelve modules. Module numbers are not calendar weeks. Su
 
 ## Part 1 Foundation
 
+- Start with [Lesson 1: Passwords, keys, encryption and signatures](docs/lessons/lesson-01.md).
 - Module 1: **The project and the quantum threat.** Explain what the vault protects and what quantum computers threaten.
 - Module 2: **Python and byte handling.** Read, encode, and save fictional data without confusing text and bytes.
 - Reproducibility check: retain the lesson’s commands, inputs, versions, and observed results.

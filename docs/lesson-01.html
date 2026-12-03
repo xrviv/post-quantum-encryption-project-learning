@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A practical learning path from lattice math to an encrypted vault and post-quantum key establishment.">
+  <meta name="color-scheme" content="light">
+  <title>Lesson 1 · Post Quantum Encryption Project Learning</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+  <header>
+    <div class="header-inner">
+      <a class="brand" href="index.html">Post Quantum Encryption Project Learning</a>
+      <a class="repo" href="https://github.com/xrviv/post-quantum-encryption-project-learning">View on GitHub <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+  <div class="layout">
+    <aside aria-label="Course navigation">
+      <p class="eyebrow">Learn by building</p>
+      <nav><a href="index.html">Home</a><a href="lesson-01.html" aria-current="page">Lesson 1</a><a href="course-outline.html">Course outline</a><a href="lesson-plan.html">Lesson plan</a><a href="references.html">References</a></nav>
+      <p class="sidebar-note">7 parts · 12 modules<br>Python · practical cryptography</p>
+      <span class="status">Course draft</span>
+    </aside>
+    <main id="content">
+      <article><h1>Lesson 1: Passwords, keys, encryption and signatures</h1>
+<p>Part 1 · Foundation · Module 1, lesson 1</p>
+<p>Imagine someone copies your password vault from your computer. What stops them from reading everything inside it?</p>
+<p>This lesson introduces four ideas we will use throughout the project. No coding, installation, or real passwords are needed.</p>
+<p><strong>Choose your pace:</strong> for five minutes, read the example and answer the first question. For a 30-minute session, work through the whole lesson and exercise. You can stop and bookmark at any point.</p>
+<h2>Your goal</h2>
+<p>By the end, explain the difference between a password, an encryption key, encryption, and a digital signature in your own words.</p>
+<h2>1. Start with a fictional vault</h2>
+<p>Alice wants to keep this imaginary record private:</p>
+<pre><code class="language-text">Service: Practice Garden Club
+Username: alice-demo
+Password: fictional-example-only
+</code></pre>
+<p>Saving that record as an ordinary text file leaves it readable to anyone who can open the file.</p>
+<p>Alice wants a file she can save and back up without leaving the record readable.</p>
+<h2>2. Encryption scrambles the contents</h2>
+<p><strong>Encryption</strong> turns readable information, called plaintext, into encrypted information, called ciphertext.</p>
+<p><strong>Decryption</strong> turns it back into readable information using the appropriate key.</p>
+<p>Think of encryption as locking the record inside a box. The analogy helps us picture the purpose, but the real process is mathematical.</p>
+<pre><code class="language-text">Readable record + encryption key → encrypted record
+Encrypted record + correct decryption key → readable record
+</code></pre>
+<p>In symmetric encryption, the same secret key is used to encrypt and decrypt. AES is an example. KeePass supports AES-256 for its vault database. <a href="https://keepass.info/help/base/security.html">KeePass security documentation</a></p>
+<p>The encrypted file is still a file someone can copy. Encryption aims to protect its contents when they do.</p>
+<h2>3. A password and a key have different jobs</h2>
+<p>A <strong>password</strong> is something Alice enters and remembers.</p>
+<p>An <strong>encryption key</strong> is secret data the encryption algorithm uses. A program can generate a key randomly, without asking a person to memorize it.</p>
+<p>In our planned vault, Alice's master password will help unlock a randomly generated data key. That data key will unlock the records.</p>
+<pre><code class="language-text">Master password → password-based key derivation → unlock the data key
+Data key → decrypt the vault records
+</code></pre>
+<p>The middle step makes each password guess more costly. It does not turn a predictable password into an unguessable one. KeePass documents this distinction between key derivation and database encryption. <a href="https://keepass.info/help/base/security.html#secdictprotect">Key derivation and guessing attacks</a></p>
+<p>Someone who steals the file may try password guesses on their own computer. A login screen's attempt limit would not, by itself, stop that attack.</p>
+<h2>4. A digital signature checks a different thing</h2>
+<p>Now suppose Alice publishes a software release and Bob wants to check its origin.</p>
+<p>Alice creates a <strong>digital signature</strong> using a private signing key. Bob checks it using her public verification key.</p>
+<pre><code class="language-text">Release file + Alice's private signing key → signature
+Release file + signature + Alice's trusted public key → verification result
+</code></pre>
+<p>A valid signature supports checking that the signed bytes have not changed and that the matching private key was used. Bob must first establish that the public key really belongs to Alice. A signature does not hide the file or prove the software has no bugs. <a href="https://csrc.nist.gov/pubs/fips/204/final">NIST digital signature standard</a></p>
+<p>Private signing keys and public verification keys are different from the single shared secret key in symmetric encryption.</p>
+<h2>The four ideas together</h2>
+<table>
+<thead>
+<tr>
+<th>Idea</th>
+<th>Plain-language job</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Master password</td>
+<td>Something the person remembers to help unlock the vault</td>
+</tr>
+<tr>
+<td>Encryption key</td>
+<td>Secret data the algorithm uses to lock or unlock information</td>
+</tr>
+<tr>
+<td>Encryption</td>
+<td>Keeps the contents confidential</td>
+</tr>
+<tr>
+<td>Digital signature</td>
+<td>Helps verify the signed bytes and their origin, given a trusted public key</td>
+</tr>
+</tbody>
+</table>
+<p>Detecting changes to an encrypted vault also matters. Later lessons use authenticated encryption for that. Encryption alone should not be assumed to detect tampering.</p>
+<h2>Where post-quantum cryptography enters</h2>
+<p>We will later add an export that Alice encrypts for Bob. ML-KEM, a standardized lattice-based mechanism, establishes a shared secret. Symmetric encryption then protects the exported records. <a href="https://csrc.nist.gov/pubs/fips/203/final">NIST ML-KEM standard</a></p>
+<p>For now, remember the two jobs: establish a secret, then use it to protect data. We will examine the math and the full process in later modules.</p>
+<h2>Try it yourself</h2>
+<p>Write short answers before reading the discussion below. Use this fictional vault, not your own password database.</p>
+<ol>
+<li>A thief copies Alice's encrypted vault but does not have the key. What protection should the encryption provide?</li>
+<li>Alice chooses a predictable master password. Can adding a post-quantum label stop the thief from guessing it?</li>
+<li>Bob receives a signed file and a public key from a stranger. Has he established that Alice sent it? Why?</li>
+<li>Malware reads the records while Alice's vault is unlocked. Has encryption of the saved file prevented that?</li>
+</ol>
+<h2>Check your reasoning</h2>
+<ol>
+<li>The thief should not be able to read the contents without recovering the necessary secret. This depends on correct implementation and adequate key protection.</li>
+<li>No. Password guessing remains a separate attack on how the vault is unlocked.</li>
+<li>No. The stranger could provide their own key and signature. Bob needs a trusted way to identify Alice's public key.</li>
+<li>No. Protecting a saved file does not automatically protect plaintext while an application is using it.</li>
+</ol>
+<h2>Completion check</h2>
+<p>Close the explanation and tell someone what each of the four ideas does. Then explain one thing the encrypted vault protects against and one thing it does not.</p>
+<p>If you cannot explain a part yet, revisit its example. Reading this page alone does not mark the lesson complete.</p>
+<h2>Save your place</h2>
+<p>Record the last section you understood and the next unanswered question in your own notes. If you use this project's local <code>progress.md</code>, keep it private.</p>
+<p>The planned next lesson covers which cryptographic protections quantum computers threaten. It is not published yet.</p>
+<p><a href="index.html">Return to the introduction</a> · <a href="course-outline.html">See the course outline</a> · <a href="references.html">Read the references</a></p>
+</article>
+      <footer>Educational prototype · fictional data only.<br>Built in the open. <a href="https://github.com/xrviv/post-quantum-encryption-project-learning">Browse the project</a>.</footer>
+    </main>
+  </div>
+</body>
+</html>

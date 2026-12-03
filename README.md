@@ -6,9 +6,9 @@ Drafted December 3, 2026. Patterned after [Bitcoin Wallet Lab](https://github.co
 
 ## Start here
 
-1. Read [the course outline](COURSE_OUTLINE.md).
-2. Read [the detailed lesson plan](POST_QUANTUM_LESSON_PLAN.md).
-3. Follow the module completion checks before moving on.
+1. Start [Lesson 1: Passwords, keys, encryption and signatures](docs/lessons/lesson-01.md).
+2. Read [the course outline](COURSE_OUTLINE.md) and [the detailed lesson plan](POST_QUANTUM_LESSON_PLAN.md).
+3. Follow the lesson and module completion checks before moving on.
 
 Choose a five-minute review or a 30-minute session. Save a resume point when stopping. Planning this course does not start a lesson.
 
@@ -34,7 +34,7 @@ AES encrypts the stored data. ML-KEM establishes a secret for recipient-based en
 
 ## Project status
 
-Course planning stage. Twelve modules are drafted. Implementation lessons, examples, and exercises will be developed progressively. Use fictional passwords and established cryptographic libraries. This course is not a production password manager.
+Lesson 1 is published. Twelve modules are planned. Later lessons, implementation examples, and exercises will be developed progressively. Use fictional passwords and established cryptographic libraries. This course is not a production password manager.
 
 ## Repository and website
 
